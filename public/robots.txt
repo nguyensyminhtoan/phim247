@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://phim247.vn
+
+# Sitemaps
+Sitemap: https://phim247.vn/sitemap.xml

@@ -1,0 +1,236 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[3]!./src/app/page.module.css ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************/
+.page_imageCenter__ijEku {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0; /* tuỳ thích */
+}
+
+.page_main__GlU4n {
+  padding-top: 6rem;
+  margin: 0 15% 0 15%;
+   }
+.page_main__GlU4n  h2{
+  padding-top:20px ;
+}
+.page_main__GlU4n section h2{
+  color:rgb(187, 52, 54);
+  display: inline-block;
+  margin-bottom: 0;
+}
+.page_betafpv__vZoha{
+  
+  width: 70%;
+  height: 150px;
+  margin-left: 15%;
+  margin-top: 20px;
+}
+.page_crew___lEbR{
+  width: 20%;
+  height: 20%;
+  margin-left: 15%;
+  margin-top: 20px;
+}
+.page_new-movies__QIEeT{
+  display: flex;
+  flex-wrap:nowrap;
+  
+  margin-top: 1%;
+  gap:2%;
+  overflow-x: auto;
+  width: 100%; 
+ }
+.page_new-movies__QIEeT::-webkit-scrollbar {
+    width: 10px !important;
+  }
+  
+.page_new-movies__QIEeT::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+  }
+  
+.page_new-movies__QIEeT::-webkit-scrollbar-thumb {
+    background-color: rgba(187, 233, 102, 0.3);
+    border-radius: 10px;
+  }
+  
+.page_new-movies__QIEeT::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(49, 209, 62, 0.5);
+  }
+ 
+@media(max-width:1199px){
+.page_main__GlU4n {
+padding-top: 6rem;
+margin: 0;
+}
+}     
+/*!***********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[3]!./src/components/banner/banner.module.css ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************/
+.banner_banner-container__MxGR7 {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.banner_banner-slides__Vb13B {
+  display: flex;
+  transition: transform 0.5s ease;
+  padding: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+.banner_banner-slide__b0FEe {
+  flex: 0 0 100%;
+  overflow: hidden;
+  display: flex;
+  position: relative;
+  justify-content: center;
+  gap: 10px;
+}
+.banner_banner-slide__b0FEe p{
+  position: absolute;
+  bottom: 10px;
+  background-color: rgba(0, 0, 0, 0.589);
+  padding: 10px;
+  border-radius: 10px;
+}
+.banner_banner-slide__b0FEe img {
+  width: 100%;
+  max-height: 400px;
+  display: block;
+}
+
+.banner_prev-btn__MQ1Z1,
+.banner_next-btn__wYbcF {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.349);
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  
+}
+
+.banner_prev-btn__MQ1Z1 {
+  left: 0;
+  border-bottom-right-radius: 9999px;
+  border-top-right-radius: 9999px;
+  display: flex;
+  align-items: center;
+}
+.banner_prev-btn__MQ1Z1 svg{
+  width: 30px;
+  fill: aliceblue;
+}
+.banner_next-btn__wYbcF {
+  right: 0;
+  border-bottom-left-radius: 9999px;
+  border-top-left-radius: 9999px;
+  display: flex;
+  align-items: center;
+}
+.banner_next-btn__wYbcF svg{
+  width: 30px;
+  fill: aliceblue;
+}
+
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[3]!./src/components/movie-card/movie-card.module.css ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************/
+.movie-card_card__Q_UK1{
+  padding: 0 10px;
+  margin: 0;
+  width: 23.5%;
+  box-sizing: border-box;
+  margin-bottom: 1rem;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column-reverse;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  cursor: pointer;
+    }
+
+.movie-card_card__Q_UK1:hover {
+    transform: scale(1.05); 
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  }
+.movie-card_card__Q_UK1 p{
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  font-weight: bold;
+  color: white; /* Ensure text is white on dark background */
+  position: relative;
+  z-index: 1;
+}
+@media(max-width:1199px){
+  .movie-card_card__Q_UK1{
+    width: 32%;
+  }
+}
+@media(max-width:768px){
+  .movie-card_card__Q_UK1{
+    width: 49%;
+  }
+}
+/*!************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[3]!./src/components/movie-card/new-movies-card.module.css ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************/
+.new-movies-card_card__zOm95{
+  padding: 0 10px;
+  margin: 0;
+  min-width: 18.4%;
+  box-sizing: border-box;
+  margin-bottom: 1rem;
+  min-height: 275px;
+  display: flex;
+  flex-direction: column-reverse;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  cursor: pointer;
+  }
+
+.new-movies-card_card__zOm95:hover {
+    transform: scale(1.05); 
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  }
+.new-movies-card_card__zOm95 p{
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  font-weight: bold;
+  color: white; /* Ensure text is white on dark background */
+  position: relative;
+  z-index: 1;
+}
+@media(max-width:1199px){
+  .new-movies-card_card__zOm95{
+    min-width: 24%;
+  }
+}
+@media(max-width:768px){
+  .new-movies-card_card__zOm95{
+    min-width: 32%;
+  }
+}
+
+/*!******************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[3]!./src/components/movie-type/list-film.module.css ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************/
+.list-film_movies__ncZta{
+  
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  gap:2%;
+  margin:1rem 0 0 0;
+}
+

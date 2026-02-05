@@ -1,0 +1,63 @@
+.imageCenter {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0; /* tuỳ thích */
+}
+
+.main {
+  padding-top: 6rem;
+  margin: 0 15% 0 15%;
+   }
+.main  h2{
+  padding-top:20px ;
+}
+.main section h2{
+  color:rgb(187, 52, 54);
+  display: inline-block;
+  margin-bottom: 0;
+}
+.betafpv{
+  
+  width: 70%;
+  height: 150px;
+  margin-left: 15%;
+  margin-top: 20px;
+}
+.crew{
+  width: 20%;
+  height: 20%;
+  margin-left: 15%;
+  margin-top: 20px;
+}
+.new-movies{
+  display: flex;
+  flex-wrap:nowrap;
+  
+  margin-top: 1%;
+  gap:2%;
+  overflow-x: auto;
+  width: 100%; 
+ }
+.new-movies::-webkit-scrollbar {
+    width: 10px !important;
+  }
+  
+.new-movies::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+  }
+  
+.new-movies::-webkit-scrollbar-thumb {
+    background-color: rgba(187, 233, 102, 0.3);
+    border-radius: 10px;
+  }
+  
+.new-movies::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(49, 209, 62, 0.5);
+  }
+ 
+@media(max-width:1199px){
+.main {
+padding-top: 6rem;
+margin: 0;
+}
+}     

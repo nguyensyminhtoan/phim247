@@ -1,0 +1,160 @@
+.main{
+   margin: 5rem 15% 0 15%;
+}
+
+.playerWrapper {
+   
+   width: 75%;
+   height: 420px;
+
+ }
+
+.container-player-episode{
+   display: flex;
+   gap:10px;
+   width: 100%;
+   max-height: 25vw;
+   margin-bottom: 5rem
+;}
+.imdb{
+   background-color: rgb(4, 121, 29);
+   padding: 2px;
+}
+
+
+.info h2{
+font-weight: lighter;
+}
+.error {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   height: 100%; /* Đảm bảo phần tử chiếm hết chiều cao của container */
+   text-align: center; /* Căn giữa văn bản */
+   color: red; /* Tùy chọn màu sắc cho thông báo lỗi */
+   font-size: 18px; /* Điều chỉnh kích thước văn bản nếu cần */
+ }
+ 
+.detail{
+   display: flex;
+   gap: 10px;
+   font-weight: lighter;
+   line-height: 24px;
+}
+.detail img{
+   width: 240px;
+}
+.content span{
+   margin-right: 10px;
+   
+}
+.content p{
+   margin-top: 12px;
+}
+.trailer{
+   margin-top: 12px;
+}
+.content span:not(:first-child){
+   background-color: rgb(0, 124, 93);
+   padding: 5px;
+   border-radius: 4px;
+}
+.new-movies h2{
+   font-weight: lighter;
+   
+}
+.new-movies{
+margin-top: 36px;
+display: flex;
+flex-wrap:nowrap;
+margin-top: 1%;
+gap:2%;
+overflow-x: auto;
+width: 100%; 
+}
+.today{
+   margin-top: 36px;
+   margin-bottom: 72px;
+}
+@keyframes spin {
+   0% {
+     transform: rotate(0);
+   }
+   100% {
+     transform: rotate(360deg);
+   }
+ }
+ .spinner {
+   margin-top: 8rem;
+   width: 100% !important;
+   height: 100% !important;
+   display: flex;
+   align-items: center;
+   flex-direction: column;
+ }
+ .spinner div:first-child {
+   display: block;
+   position: relative;
+   left: 5%;
+   top: 50%;
+   width: 150px;
+   height: 150px;
+   margin: -75px 0 0 -75px;
+   border-radius: 50%;
+   box-shadow: 0 3px 3px 0 rgba(255, 56, 106, 1);
+   transform: translate3d(0, 0, 0);
+   animation: spin 2s linear infinite;
+ }
+ .spinner div:first-child:after,
+ .spinner div:first-child:before {
+   content: "";
+   position: absolute;
+   border-radius: 50%;
+ }
+ .spinner div:first-child:before {
+   top: 5px;
+   left: 5px;
+   right: 5px;
+   bottom: 5px;
+   box-shadow: 0 3px 3px 0 rgb(255, 228, 32);
+   -webkit-animation: spin 3s linear infinite;
+   animation: spin 3s linear infinite;
+ }
+ .spinner div:first-child:after {
+   top: 15px;
+   left: 15px;
+   right: 15px;
+   bottom: 15px;
+   box-shadow: 0 3px 3px 0 rgba(61, 175, 255, 1);
+   animation: spin 1.5s linear infinite;
+ }
+ @media(max-width:1200px){
+   .main{
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      
+   }
+   .container-player-episode{
+      margin-top: 5rem;
+      flex-direction: column;
+      max-height: none;
+   }
+   .playerWrapper{
+      width: 100%;
+   }
+  
+   
+ }
+ @media(max-width:768px){
+   .detail{
+      display: flex;
+      flex-direction: column;
+      width:100% ;
+   }
+   .detail img{
+      width: 100%;
+   }
+   
+ }
+
