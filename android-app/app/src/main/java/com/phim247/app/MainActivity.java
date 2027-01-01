@@ -6,6 +6,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.graphics.Color;
+import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Message;
@@ -40,7 +41,23 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         root = new FrameLayout(this);
-        root.setBackgroundColor(Color.BLACK);
+        // Cùng màu với thanh menu của web, để vùng thanh trạng thái liền với thanh menu
+        root.setBackgroundColor(Color.parseColor("#1E293B"));
+        // Android 15 vẽ app tràn lên dưới thanh trạng thái. Chừa khoảng trống bằng
+        // chiều cao thanh trạng thái và thanh điều hướng để không che thanh menu của web.
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            if (customView != null) {
+                v.setPadding(0, 0, 0, 0);
+            } else if (android.os.Build.VERSION.SDK_INT >= 30) {
+                Insets bars = insets.getInsets(WindowInsets.Type.systemBars()
+                        | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            } else {
+                v.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                        insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+            }
+            return insets;
+        });
         webView = new WebView(this);
         root.addView(webView, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -106,6 +123,7 @@ public class MainActivity extends Activity {
                 webView.setVisibility(View.GONE);
                 setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
                 setSystemBarsHidden(true);
+                root.requestApplyInsets();
             }
 
             @Override
@@ -164,6 +182,7 @@ public class MainActivity extends Activity {
         webView.setVisibility(View.VISIBLE);
         setRequestedOrientation(originalOrientation);
         setSystemBarsHidden(false);
+        root.requestApplyInsets();
         if (customViewCallback != null) {
             customViewCallback.onCustomViewHidden();
             customViewCallback = null;
