@@ -7,6 +7,8 @@ on:
     paths:
       - 'android-app/**'
       - '.github/workflows/android-apk.yml'
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -39,11 +41,16 @@ jobs:
           path: phim247.apk
       # Đẩy tag v1.0.0, v1.0.1... thì tạo bản phát hành có file phim247.apk để tải thẳng
       - name: Create release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ github.event.release.tag_name || github.ref_name }}
         run: |
-          gh release create "$TAG" phim247.apk \
-            --title "phim247 $TAG" \
-            --notes "App Android phim247. Tải file phim247.apk về điện thoại, mở file và cho phép cài ứng dụng không rõ nguồn gốc."
+          # Nếu Release đã được tạo trên GitHub thì chỉ gắn file, chưa có thì tạo mới
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" phim247.apk --clobber
+          else
+            gh release create "$TAG" phim247.apk \
+              --title "phim247 $TAG" \
+              --notes "App Android phim247. Tải file phim247.apk về điện thoại, mở file và cho phép cài ứng dụng không rõ nguồn gốc."
+          fi
