@@ -8,8 +8,13 @@ App bọc web https://phim247.vercel.app thành file APK.
 
 ## Tải file APK
 
-Mỗi lần đẩy code lên nhánh `android-app`, GitHub Actions tự build. Vào tab **Actions**,
-mở lần chạy mới nhất của "Build Android APK", tải file `phim247-apk` ở mục Artifacts.
+Bản chính thức nằm ở trang **Releases** của repo, tải thẳng file `phim247.apk`.
+
+Để ra bản mới: tạo tag `v1.0.1`, `v1.0.2`... trên nhánh `android-app` rồi đẩy lên,
+GitHub Actions sẽ tự build và tạo Release có file APK.
+
+Mỗi lần đẩy code lên nhánh `android-app`, GitHub Actions cũng tự build bản thử. Vào tab **Actions**,
+mở lần chạy mới nhất của "Build Android APK", tải `phim247-apk` ở mục Artifacts.
 
 ## Build trên máy
 

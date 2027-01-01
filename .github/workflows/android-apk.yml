@@ -3,6 +3,7 @@ name: Build Android APK
 on:
   push:
     branches: [android-app]
+    tags: ['v*']
     paths:
       - 'android-app/**'
       - '.github/workflows/android-apk.yml'
@@ -14,6 +15,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      # Cần quyền ghi để tạo Release khi đẩy tag v...
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -27,7 +31,19 @@ jobs:
       - name: Build APK
         working-directory: android-app
         run: gradle assembleDebug --no-daemon
+      - name: Rename APK
+        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk phim247.apk
       - uses: actions/upload-artifact@v4
         with:
           name: phim247-apk
-          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          path: phim247.apk
+      # Đẩy tag v1.0.0, v1.0.1... thì tạo bản phát hành có file phim247.apk để tải thẳng
+      - name: Create release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" phim247.apk \
+            --title "phim247 $TAG" \
+            --notes "App Android phim247. Tải file phim247.apk về điện thoại, mở file và cho phép cài ứng dụng không rõ nguồn gốc."
