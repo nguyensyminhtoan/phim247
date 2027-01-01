@@ -3,7 +3,6 @@ name: Build Android APK
 on:
   push:
     branches: [android-app]
-    tags: ['v*']
     paths:
       - 'android-app/**'
       - '.github/workflows/android-apk.yml'
@@ -39,12 +38,12 @@ jobs:
         with:
           name: phim247-apk
           path: phim247.apk
-      # Đẩy tag v1.0.0, v1.0.1... thì tạo bản phát hành có file phim247.apk để tải thẳng
+      # Tạo Release trên GitHub (nhánh android-app) thì file phim247.apk được gắn vào để tải thẳng
       - name: Create release
-        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release'
+        if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name || github.ref_name }}
+          TAG: ${{ github.event.release.tag_name }}
         run: |
           # Nếu Release đã được tạo trên GitHub thì chỉ gắn file, chưa có thì tạo mới
           if gh release view "$TAG" > /dev/null 2>&1; then
