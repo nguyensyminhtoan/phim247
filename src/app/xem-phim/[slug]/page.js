@@ -65,7 +65,7 @@ export default async function Movie({ params, searchParams })
   const description = movie.movie.content
   const totalEpisodes = movie.episodes[0].server_data.length;
   let tap = searchParams.tap
-  let parsedTap = Number(tap)
+  let parsedTap = Math.floor(Number(tap))
   let movieUrl
   let tapPhim
   if (isNaN(parsedTap))
@@ -77,6 +77,7 @@ export default async function Movie({ params, searchParams })
   {
 
 
+    parsedTap = 1
     movieUrl = movie.episodes[0].server_data[0].link_m3u8
     tapPhim = movie.episodes[0].server_data[0].name
   }
@@ -86,6 +87,7 @@ export default async function Movie({ params, searchParams })
     if (parsedTap > totalEpisodes || parsedTap < 1)
     {
       tap = 1
+      parsedTap = 1
       movieUrl = movie.episodes[0].server_data[0].link_m3u8
       tapPhim = movie.episodes[0].server_data[0].name
     } else
@@ -146,7 +148,7 @@ export default async function Movie({ params, searchParams })
     <main className={styles.main}>
       <div className={styles['container-player-episode']}>
         <div className={styles.playerWrapper}>
-          {movieUrl ? <VideoPlayer movieUrl={movieUrl} /> : <p className={styles.error}>Phim đang được cập nhật.Vui lòng quay lại sau 30p!</p>}
+          <VideoPlayer movieUrl={movieUrl} />
         </div>
         <EpisodeList totalEpisodes={totalEpisodes} parsedTap={parsedTap} slug={params.slug} movie={movie} />
       </div>
