@@ -4,8 +4,9 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  background-color: rgba(30, 41, 59, 0.96);
-  backdrop-filter: blur(8px);
+  /* Không dùng backdrop-filter ở đây: nó làm menu trượt (position: fixed)
+     bị giới hạn trong chiều cao thanh menu trên điện thoại */
+  background-color: rgb(30, 41, 59);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -205,6 +206,8 @@
     display: block;
     position: fixed;
     inset: 0;
+    height: 100vh;
+    height: 100dvh;
     background-color: rgba(0, 0, 0, 0.55);
     opacity: 0;
     pointer-events: none;
@@ -223,6 +226,8 @@
     top: 0;
     bottom: 0;
     left: 0;
+    height: 100vh;
+    height: 100dvh;
     width: min(85vw, 340px);
     background-color: rgb(30, 41, 59);
     border-right: 1px solid rgba(255, 255, 255, 0.1);
