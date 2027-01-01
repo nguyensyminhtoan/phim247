@@ -1,7 +1,6 @@
 import dynamic from 'next/dynamic';
 import { notFound } from 'next/navigation';
 import VideoPlayer from '../../../components/video-player/reactplayer'
-import HlsPlayer from '../../../components/video-player/hls-player'
 import EpisodeList from '../../../components/episode-list/episode-list'
 import styles from './page.module.css'
 import NewMoviesCard from '@/components/movie-card/new-movies-card';
@@ -149,7 +148,7 @@ export default async function Movie({ params, searchParams })
     <main className={styles.main}>
       <div className={styles['container-player-episode']}>
         <div className={styles.playerWrapper}>
-          <HlsPlayer movieUrl={movieUrl} />
+          <VideoPlayer movieUrl={movieUrl} shortcuts />
         </div>
         <EpisodeList totalEpisodes={totalEpisodes} parsedTap={parsedTap} slug={params.slug} movie={movie} />
       </div>
