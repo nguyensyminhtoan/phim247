@@ -1,4 +1,5 @@
 import dynamic from 'next/dynamic';
+import { notFound } from 'next/navigation';
 import VideoPlayer from '../../../components/video-player/reactplayer'
 import EpisodeList from '../../../components/episode-list/episode-list'
 import styles from './page.module.css'
@@ -52,11 +53,19 @@ export default async function Movie({ params, searchParams })
 {
   const newMovies = await fetchNewMovies()
   const movie = await fetchMovie(params.slug)
+  if (!movie || !movie.movie)
+  {
+    notFound()
+  }
+  if (!movie.episodes?.[0]?.server_data?.length)
+  {
+    movie.episodes = [{ server_data: [{ name: '', link_m3u8: '' }] }]
+  }
 
   const description = movie.movie.content
   const totalEpisodes = movie.episodes[0].server_data.length;
   let tap = searchParams.tap
-  let parsedTap = Number(tap)
+  let parsedTap = Math.floor(Number(tap))
   let movieUrl
   let tapPhim
   if (isNaN(parsedTap))
@@ -68,15 +77,17 @@ export default async function Movie({ params, searchParams })
   {
 
 
+    parsedTap = 1
     movieUrl = movie.episodes[0].server_data[0].link_m3u8
     tapPhim = movie.episodes[0].server_data[0].name
   }
   else
   {
 
-    if (parsedTap > totalEpisodes)
+    if (parsedTap > totalEpisodes || parsedTap < 1)
     {
       tap = 1
+      parsedTap = 1
       movieUrl = movie.episodes[0].server_data[0].link_m3u8
       tapPhim = movie.episodes[0].server_data[0].name
     } else
@@ -121,7 +132,7 @@ export default async function Movie({ params, searchParams })
         "thumbnailUrl": movie.movie.thumb_url,
         "contentUrl": movieUrl,
         "embedUrl": `https://phim247.top/xem-phim/${params.slug}`,
-        "uploadDate": movie.movie.created.time,
+        "uploadDate": movie.movie.created?.time,
         "duration": "PT1H30M",
         "publisher": {
           "@type": "Organization",
@@ -137,7 +148,7 @@ export default async function Movie({ params, searchParams })
     <main className={styles.main}>
       <div className={styles['container-player-episode']}>
         <div className={styles.playerWrapper}>
-          {movieUrl ? <VideoPlayer movieUrl={movieUrl} /> : <p className={styles.error}>Phim đang được cập nhật.Vui lòng quay lại sau 30p!</p>}
+          <VideoPlayer movieUrl={movieUrl} shortcuts nextHref={parsedTap < totalEpisodes ? `/xem-phim/${params.slug}?tap=${parsedTap + 1}` : null} />
         </div>
         <EpisodeList totalEpisodes={totalEpisodes} parsedTap={parsedTap} slug={params.slug} movie={movie} />
       </div>
@@ -148,15 +159,15 @@ export default async function Movie({ params, searchParams })
           <img src={movie.movie.poster_url} alt={movie.movie.name} loading="lazy"  ></img>
           <div className={styles.content}>
 
-            <span>Thể loại:</span>{movie.movie.category.map((category, index) =>
+            <span>Thể loại:</span>{(movie.movie.category ?? []).map((category, index) =>
             {
               return <span key={index}>{category.name}</span>
             })}
-            {movie.movie.tmdb.vote_average ? <p>Điểm IMDB: <span className={styles.imdb}>{movie.movie.tmdb.vote_average}</span></p> : null}
+            {movie.movie.tmdb?.vote_average ? <p>Điểm IMDB: <span className={styles.imdb}>{movie.movie.tmdb.vote_average}</span></p> : null}
             <p>Thời lượng: {movie.movie.time}</p>
             <p>Đạo diễn: {movie.movie.director}</p>
-            <p>Diễn viên: {movie.movie.actor.map((actor) => actor).join(', ')}</p>
-            <p>Quốc gia: {movie.movie.country[0].name}</p>
+            <p>Diễn viên: {(movie.movie.actor ?? []).join(', ')}</p>
+            <p>Quốc gia: {movie.movie.country?.[0]?.name}</p>
             <p>Năm: {movie.movie.year}</p>
             <p>{movie.movie.content}</p>
           </div>

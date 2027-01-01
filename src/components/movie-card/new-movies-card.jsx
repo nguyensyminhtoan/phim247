@@ -1,4 +1,5 @@
 'use client'
+import imageUrl from '../../utils/image-url';
 import { useState } from 'react';
 import styles from './new-movies-card.module.css'
 
@@ -6,7 +7,7 @@ export default function NewMoviesCard({ movie })
 {
   const [isHovered, setIsHovered] = useState(false);
 
-  const backgroundImage = `linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1)), url(${movie.poster_url})`;
+  const backgroundImage = `linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1)), url(${imageUrl(movie.poster_url)})`;
   const overlayColor = isHovered
     ? "linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(95, 250, 242, 0.3))"
     : "linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1))"

@@ -1,4 +1,5 @@
 'use client'
+import imageUrl from '../../utils/image-url';
 
 import { useState, useEffect, useRef } from "react";
 import styles from "./movie-card.module.css"
@@ -8,14 +9,14 @@ export default function MovieCard({ movie })
   const [isHovered, setIsHovered] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const cardRef = useRef(null);
-  const backgroundImage = `linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.3)), url(https://img.phimapi.com/${movie.thumb_url})`;
+  const backgroundImage = `linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.3)), url(${imageUrl(movie.thumb_url)})`;
   const overlayColor = isHovered
     ? "linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(95, 250, 242, 0.3))"
     : "linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1))"
 
   const handleCardClick = () =>
   {
-    window.location.href = `xem-phim/${movie.slug}`;
+    window.location.href = `/xem-phim/${movie.slug}`;
   };
 
   // Tạo hàm để theo dõi khi phần tử xuất hiện trong khung nhìn
@@ -50,7 +51,7 @@ export default function MovieCard({ movie })
     className={styles.card}
     style={{
       backgroundImage: isInView
-        ? `linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.3)), url(https://img.phimapi.com/${movie.thumb_url})`
+        ? `linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.3)), url(${imageUrl(movie.thumb_url)})`
         : "none", // Chỉ thêm backgroundImage khi phần tử vào khung nhìn
     }}
     onMouseEnter={() => setIsHovered(true)}

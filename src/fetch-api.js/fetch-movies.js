@@ -13,7 +13,7 @@ async function fetchMovies(endpoint)
     return data
   } catch (error)
   {
-    throw new Error(`Fetch request failed with status ${response.status}`);
+    throw new Error(`Fetch request failed: ${error.message}`);
   }
 }
 export default fetchMovies

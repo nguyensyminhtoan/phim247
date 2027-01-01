@@ -8,6 +8,10 @@ export default function EpisodeList({ totalEpisodes, parsedTap, slug, movie })
   const router = useRouter();
 
   const [inputEpisode, setInputEpisode] = useState(parsedTap);
+  useEffect(() =>
+  {
+    setInputEpisode(parsedTap);
+  }, [parsedTap]);
   // Hàm cuộn đến trailer
   const scrollToTrailer = () =>
   {
@@ -40,14 +44,14 @@ export default function EpisodeList({ totalEpisodes, parsedTap, slug, movie })
   const handleSvgClick = () =>
   {
 
-    const episode = inputEpisode > totalEpisodes ? 1 : inputEpisode;
-    router.replace(`/xem-phim/${slug}?tap=${episode}`);
+    const episode = !inputEpisode || inputEpisode < 1 || inputEpisode > totalEpisodes ? 1 : inputEpisode;
+    router.push(`/xem-phim/${slug}?tap=${episode}`);
 
   };
   const handleEpisodeClick = (episode) =>
   {
     setInputEpisode(episode)
-    router.replace(`/xem-phim/${slug}?tap=${episode}`);
+    router.push(`/xem-phim/${slug}?tap=${episode}`);
   };
   return <div className={styles['episode-list']}>
     <h4>Danh sách tập</h4>
@@ -57,7 +61,7 @@ export default function EpisodeList({ totalEpisodes, parsedTap, slug, movie })
         <p>Tập</p>
         <input
           type='number'
-          value={inputEpisode}
+          value={Number.isNaN(inputEpisode) ? '' : inputEpisode}
           min='1'
           max={totalEpisodes}
           onChange={(e) => setInputEpisode(parseInt(e.target.value, 10))}
@@ -66,8 +70,8 @@ export default function EpisodeList({ totalEpisodes, parsedTap, slug, movie })
       </div>
     </div>
     <div className={styles.episodes}>
-      {movie.movie.trailer_url ? <button onClick={scrollToTrailer}>Xem Trailer</button> : null}
-      {movie && movie.episodes && movie.episodes[0].server_data.map((episode, index) => (
+      {movie?.movie?.trailer_url ? <button onClick={scrollToTrailer}>Xem Trailer</button> : null}
+      {movie?.episodes?.[0]?.server_data?.map((episode, index) => (
         <span
           key={index}
           onClick={() => handleEpisodeClick(index + 1)}

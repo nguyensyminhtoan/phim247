@@ -7,7 +7,7 @@ export default function RootLayout({ children })
 {
 
   return (
-    <html lang="en">
+    <html lang="vi">
       <head>
         <link rel='shortcut icon' href='/favicon.png'></link>
         <meta name="google-site-verification" content="8n3wbuuPD_uMs1dXAcnxwnxAVeauqYYf9wFFArUr_mQ" />
