@@ -148,7 +148,7 @@ export default async function Movie({ params, searchParams })
     <main className={styles.main}>
       <div className={styles['container-player-episode']}>
         <div className={styles.playerWrapper}>
-          <VideoPlayer movieUrl={movieUrl} shortcuts />
+          <VideoPlayer movieUrl={movieUrl} shortcuts nextHref={parsedTap < totalEpisodes ? `/xem-phim/${params.slug}?tap=${parsedTap + 1}` : null} />
         </div>
         <EpisodeList totalEpisodes={totalEpisodes} parsedTap={parsedTap} slug={params.slug} movie={movie} />
       </div>
