@@ -10,25 +10,29 @@ export default function Banner({ movies })
 
   const [slideIndex, setSlideIndex] = useState(0);
 
-  const totalSlides = movies.data.items.length
+  const slides = movies?.data?.items ?? []
+  const totalSlides = slides.length
 
   useEffect(() =>
   {
+    if (totalSlides === 0) return;
     //Tự động chuyển slide sau mỗi 5 giây
     const interval = setInterval(() =>
     {
-      setSlideIndex((slideIndex + 1) % totalSlides);
+      setSlideIndex((index) => (index + 1) % totalSlides);
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [slideIndex]);
+  }, [slideIndex, totalSlides]);
   const nextSlide = () =>
   {
+    if (totalSlides === 0) return;
     setSlideIndex((slideIndex + 1) % totalSlides);
   };
 
   const prevSlide = () =>
   {
+    if (totalSlides === 0) return;
     setSlideIndex((slideIndex - 1 + totalSlides) % totalSlides);
   };
   const handleCardClick = (movie) =>
@@ -37,7 +41,7 @@ export default function Banner({ movies })
   };
   return <div className={styles['banner-container']}>
     <div className={styles["banner-slides"]} style={{ transform: `translateX(${-slideIndex * 100}%)` }}>
-      {movies.data.items.map((slide, index) =>
+      {slides.map((slide, index) =>
       {
         return <div key={index} className={styles["banner-slide"]} onClick={() => handleCardClick(slide)}>
           <img src={`https://phimimg.com/${slide.thumb_url}`} alt={slide.name} loading="lazy" />

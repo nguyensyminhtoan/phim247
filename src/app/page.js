@@ -72,7 +72,7 @@ export default async function Home()
           <h2>Phim Mới Cập Nhật</h2>
         </Link>
         <div className={styles['new-movies']}>
-          {newMovies ? (
+          {newMovies?.items ? (
             newMovies.items.map((movie) => <NewMoviesCard key={movie._id} movie={movie} />)
           ) : (
             <p>Đang update</p>

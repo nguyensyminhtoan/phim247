@@ -21,7 +21,7 @@ export default function Search({ setMenu })
 
     setTimeout(() =>
     {
-      if (!searchBoxRef.current.contains(document.activeElement))
+      if (!searchBoxRef.current?.contains(document.activeElement))
       {
         setIsSearchBoxVisible(false);
       }
@@ -50,17 +50,20 @@ export default function Search({ setMenu })
     try
     {
       setIsLoading(true)
-      const response = await fetch(` https://phimapi.com/v1/api/tim-kiem?keyword=${query}&limit=12`)
+      const response = await fetch(`https://phimapi.com/v1/api/tim-kiem?keyword=${encodeURIComponent(query)}&limit=12`)
       if (!response.ok)
       {
         throw new Error('Network response was not ok');
       }
       const data = await response.json();
-      setResults(data.data);
-      setIsLoading(false)
+      setResults(data.data ?? []);
     } catch (error)
     {
       console.error('There has been a problem with your fetch operation:', error);
+      setResults([]);
+    } finally
+    {
+      setIsLoading(false)
     }
   }
   const handleCardClick = (slug) =>

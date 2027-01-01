@@ -27,7 +27,7 @@ export default function PhimLe()
       setTitle(data.data.seoOnPage.titleHead)
       setDescription(data.data.seoOnPage.descriptionHead)
     }
-    fetchMovies(currentPage)
+    fetchMovies(currentPage).catch((error) => console.error('Fetch lỗi:', error.message))
     window.scrollTo({
       top: 0,
       behavior: 'smooth'
@@ -44,7 +44,7 @@ export default function PhimLe()
   }
   const prePage = () =>
   {
-    if (currentPage > 2)
+    if (currentPage > 1)
     {
       setCurrentPage(currentPage - 1);
     }

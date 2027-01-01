@@ -7,7 +7,7 @@ export default function ListFilm({ movies })
 
   return <section >
     <div className={styles.movies}>
-      {movies.data.items.map((movie) =>
+      {(movies?.data?.items ?? []).map((movie) =>
       {
         return <MovieCard movie={movie} key={movie._id} r></MovieCard>
       })}

@@ -29,7 +29,7 @@ export default function PhimTheLoai({ params })
       setDescription(data.data.seoOnPage.descriptionHead)
       setTitle2(data.data.titlePage)
     }
-    fetchMovies(currentPage)
+    fetchMovies(currentPage).catch((error) => console.error('Fetch lỗi:', error.message))
     window.scrollTo({
       top: 0,
       behavior: 'smooth'
@@ -45,7 +45,7 @@ export default function PhimTheLoai({ params })
   }
   const prePage = () =>
   {
-    if (currentPage > 2)
+    if (currentPage > 1)
     {
       setCurrentPage(currentPage - 1);
     }
