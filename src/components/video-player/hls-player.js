@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import styles from './reactplayer.module.css';
+import VideoPlayer from './reactplayer';
 
 const SEEK_STEP = 10; // giây
 
@@ -12,6 +13,8 @@ export default function HlsPlayer({ movieUrl })
   // loading | ready | error
   const [status, setStatus] = useState('loading');
   const [retryKey, setRetryKey] = useState(0);
+  // Khi hls.js và trình phát gốc đều lỗi thì quay về react-player như bản cũ
+  const [useFallback, setUseFallback] = useState(false);
   const [toast, setToast] = useState('');
   const toastTimer = useRef(null);
 
@@ -19,44 +22,64 @@ export default function HlsPlayer({ movieUrl })
   useEffect(() =>
   {
     const video = videoRef.current;
-    if (!video || !movieUrl) return;
+    if (!video || !movieUrl || useFallback) return;
     let cancelled = false;
     setStatus('loading');
 
     const isHls = /\.m3u8(\?|$)/i.test(movieUrl);
-    const canPlayNative = video.canPlayType('application/vnd.apple.mpegurl');
+    const canPlayNative = video.canPlayType('application/vnd.apple.mpegurl') !== '';
+    let recoverCount = 0;
 
-    if (isHls && !canPlayNative)
+    const playNative = () =>
     {
+      if (cancelled) return;
+      video.src = movieUrl;
+    };
+
+    if (!isHls)
+    {
+      playNative();
+    } else
+    {
+      // Ưu tiên hls.js như react-player cũ. Chrome mới cũng báo hỗ trợ m3u8 gốc,
+      // nhưng phát gốc trên Chrome lỗi với nguồn phim này, nên chỉ dùng khi không có hls.js (iPhone).
       import('hls.js').then(({ default: Hls }) =>
       {
         if (cancelled) return;
         if (!Hls.isSupported())
         {
-          setStatus('error');
+          if (canPlayNative) playNative();
+          else setUseFallback(true);
           return;
         }
-        const hls = new Hls({ enableWorker: true });
+        const hls = new Hls();
         hlsRef.current = hls;
         hls.on(Hls.Events.ERROR, (_event, data) =>
         {
           if (!data.fatal) return;
-          // Thử tự phục hồi một lần cho lỗi mạng hoặc lỗi giải mã
-          if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad();
-          else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError();
-          else
+          recoverCount += 1;
+          if (recoverCount <= 2 && data.type === Hls.ErrorTypes.NETWORK_ERROR)
           {
-            console.error('Lỗi phát video:', data);
-            setStatus('error');
+            hls.startLoad();
+          } else if (recoverCount <= 2 && data.type === Hls.ErrorTypes.MEDIA_ERROR)
+          {
+            hls.recoverMediaError();
+          } else
+          {
+            console.error('hls.js không phát được, chuyển sang trình phát dự phòng:', data);
+            hls.destroy();
+            hlsRef.current = null;
+            setUseFallback(true);
           }
         });
         hls.loadSource(movieUrl);
         hls.attachMedia(video);
-      }).catch(() => setStatus('error'));
-    } else
-    {
-      // Safari và iOS phát m3u8 trực tiếp, mp4 cũng phát trực tiếp
-      video.src = movieUrl;
+      }).catch((error) =>
+      {
+        console.error('Không tải được hls.js:', error);
+        if (canPlayNative) playNative();
+        else setUseFallback(true);
+      });
     }
 
     return () =>
@@ -70,7 +93,12 @@ export default function HlsPlayer({ movieUrl })
       video.removeAttribute('src');
       video.load();
     };
-  }, [movieUrl, retryKey]);
+  }, [movieUrl, retryKey, useFallback]);
+
+  useEffect(() =>
+  {
+    setUseFallback(false);
+  }, [movieUrl]);
 
   const showToast = (text) =>
   {
@@ -145,6 +173,11 @@ export default function HlsPlayer({ movieUrl })
     );
   }
 
+  if (useFallback)
+  {
+    return <VideoPlayer movieUrl={movieUrl} />;
+  }
+
   return (
     <div className={styles.wrapper} ref={wrapperRef}>
       <video
@@ -157,7 +190,7 @@ export default function HlsPlayer({ movieUrl })
         onCanPlay={() => setStatus('ready')}
         onWaiting={() => setStatus((s) => (s === 'error' ? s : 'loading'))}
         onPlaying={() => setStatus('ready')}
-        onError={() => { if (!hlsRef.current) setStatus('error'); }}
+        onError={() => { if (!hlsRef.current) setUseFallback(true); }}
       />
       {status === 'ready' && (
         <div className={styles.seekButtons}>
