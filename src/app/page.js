@@ -55,9 +55,10 @@ export default async function Home()
       <Banner movies={featureMovies} />
       <Sponsors />
       <section>
-        <Link href="/phim-moi-cap-nhat">
+        <div className={styles.sectionHead}>
           <h2>Phim Mới Cập Nhật</h2>
-        </Link>
+          <Link href="/phim-moi-cap-nhat" className={styles.more}>Xem thêm →</Link>
+        </div>
         <div className={styles['new-movies']}>
           {newMovies?.items ? (
             newMovies.items.map((movie) => <NewMoviesCard key={movie._id} movie={movie} />)
@@ -67,27 +68,31 @@ export default async function Home()
         </div>
       </section>
       <section>
-        <Link href="/phim-le">
+        <div className={styles.sectionHead}>
           <h2>Phim Lẻ</h2>
-        </Link>
+          <Link href="/phim-le" className={styles.more}>Xem thêm →</Link>
+        </div>
         <ListFilm movies={featureMovies} />
       </section>
       <section>
-        <Link href="/phim-bo">
+        <div className={styles.sectionHead}>
           <h2>Phim Bộ</h2>
-        </Link>
+          <Link href="/phim-bo" className={styles.more}>Xem thêm →</Link>
+        </div>
         <ListFilm movies={moviesSeries} />
       </section>
       <section>
-        <Link href="/phim-hoat-hinh">
+        <div className={styles.sectionHead}>
           <h2>Phim Hoạt Hình</h2>
-        </Link>
+          <Link href="/phim-hoat-hinh" className={styles.more}>Xem thêm →</Link>
+        </div>
         <ListFilm movies={moviesAnimation} />
       </section>
       <section>
-        <Link href="/tv-shows">
+        <div className={styles.sectionHead}>
           <h2>TV Shows</h2>
-        </Link>
+          <Link href="/tv-shows" className={styles.more}>Xem thêm →</Link>
+        </div>
         <ListFilm movies={tvShows} />
       </section>
     </main>

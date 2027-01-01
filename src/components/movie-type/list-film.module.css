@@ -1,8 +1,31 @@
-.movies{
-  
-  display: flex;
+.movies {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
   width: 100%;
-  flex-wrap: wrap;
-  gap:2%;
-  margin:1rem 0 0 0;
+  margin: 12px 0 0;
+}
+
+@media (max-width: 1199px) {
+  .movies {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  /* 3 cột x 2 hàng = 6 phim */
+  .movies > :nth-child(n + 7) {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .movies {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  /* 2 cột x 2 hàng = 4 phim */
+  .movies > :nth-child(n + 5) {
+    display: none;
+  }
 }
