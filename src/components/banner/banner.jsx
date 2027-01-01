@@ -1,4 +1,5 @@
 'use client'
+import imageUrl from '../../utils/image-url';
 import { useState, useEffect } from 'react';
 import styles from './banner.module.css'
 
@@ -44,7 +45,7 @@ export default function Banner({ movies })
       {slides.map((slide, index) =>
       {
         return <div key={index} className={styles["banner-slide"]} onClick={() => handleCardClick(slide)}>
-          <img src={`https://phimimg.com/${slide.thumb_url}`} alt={slide.name} loading="lazy" />
+          <img src={imageUrl(slide.thumb_url)} alt={slide.name} loading="lazy" />
           <p>{slide['name']}</p>
         </div>
       }

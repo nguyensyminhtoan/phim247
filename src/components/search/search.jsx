@@ -1,4 +1,5 @@
 'use client'
+import imageUrl from '../../utils/image-url';
 import styles from './search.module.css'
 import { useState, useRef } from 'react';
 
@@ -90,7 +91,7 @@ export default function Search({ setMenu })
             handleCardClick(movie.slug)
             setMenu(false)
           }}>
-            <img src={`https://img.phimapi.com/${movie.thumb_url}`} alt={movie.name} />
+            <img src={imageUrl(movie.thumb_url)} alt={movie.name} />
             <span>{movie.name}</span>
           </li>
         )) : !searchTerm && <div className={styles.centered}><p >Nhập tên phim để tìm kiếm</p></div>}

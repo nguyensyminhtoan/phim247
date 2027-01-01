@@ -1,4 +1,5 @@
 'use client'
+import imageUrl from '../../../utils/image-url';
 import styles from './page.module.css'
 import { useEffect, useState } from 'react'
 
@@ -87,7 +88,7 @@ export default function PhimQuocGia({ params })
         {dataMovies && dataMovies.map((movie, index) =>
         {
           return <div className={styles.card} key={index} onClick={() => handleCardClick(movie.slug)}>
-            <img src={`https://img.phimapi.com/${movie.poster_url}`} alt={movie.name} ></img>
+            <img src={imageUrl(movie.poster_url)} alt={movie.name} ></img>
             <h2 className={styles['vn-name']}>{movie.name}</h2>
             <h3 className={styles['origin-name']}>{`${movie['origin_name']} (${movie.year})`}</h3>
           </div>
