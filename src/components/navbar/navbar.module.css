@@ -1,106 +1,302 @@
-.nav{
-  position:fixed;
+.header {
+  position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
+  right: 0;
+  z-index: 1000;
+  /* Không dùng backdrop-filter ở đây: nó làm menu trượt (position: fixed)
+     bị giới hạn trong chiều cao thanh menu trên điện thoại */
+  background-color: rgb(30, 41, 59);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Cùng lề với nội dung trang (15% mỗi bên trên màn hình lớn) */
+.nav {
   height: 4rem;
+  margin: 0 15%;
   display: flex;
   align-items: center;
-  border-bottom: 2px solid rgba(152, 153, 152, 0.459);
-  background-color: rgb(30,41,59);
-  z-index: 1000;
-  padding-left: 15.3%;
-  margin-right: 0;
+  gap: 24px;
 }
-.nav img{
-  width: 140px;
-  height: 4rem;
-  margin-top: 10px;
-}
-.movie-type{
- display: flex;
- 
- width: 70%;
- align-items: center;
-   }
-.movie-type a{
-  border:1px solid #ffffffb9;
-  border-radius: 20px;
-  padding: 5px 10px;
-  font-size: 12px;
-  color: #ffffffd3;
 
-  margin: 10px;
-  }
-.movie-type a:hover{
-    color: rgba(69, 235, 158, 0.836);
-  }
-
-.movie-type svg{
-  width: 1.2rem;
-  margin-left: -1.6rem;
-  fill: rgba(69, 235, 158, 0.836)
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
-.menu-toggle {
-  display: none;
 
+.logo img {
+  height: 40px;
+  width: auto;
+  display: block;
 }
-.menu-toggle svg {
-  width: 1.4rem;
-  margin-left: 30px;
-  fill: rgba(146, 148, 148, 0.849);
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  font-family: inherit;
+  white-space: nowrap;
   cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
-.menu-toggle svg:hover{
-  fill: rgb(113, 235, 218);
+
+.link:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #fff;
 }
-@media(max-width:1199px){
-  .movie-type{
+
+.active {
+  color: rgb(46, 216, 173) !important;
+}
+
+.chevron {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s ease;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdownOpen .chevron {
+  transform: rotate(180deg);
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: none;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 2px;
+  padding: 10px;
+  min-width: 420px;
+  border-radius: 12px;
+  background-color: rgb(30, 41, 59);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Vùng đệm để chuột đi từ nút xuống bảng không bị đóng */
+.panel::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+}
+
+.dropdownOpen .panel {
+  display: grid;
+}
+
+.panel a {
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.panel a:hover {
+  background-color: rgba(0, 124, 93, 0.35);
+  color: #fff;
+}
+
+.searchWrap {
+  width: 260px;
+  flex-shrink: 0;
+}
+
+.iconBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.iconBtn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.iconBtn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.mobileOnly {
+  display: none;
+}
+
+.backdrop,
+.drawer {
+  display: none;
+}
+
+/* Màn hình vừa: thu lề */
+@media (max-width: 1400px) {
+  .nav {
+    margin: 0 24px;
+  }
+}
+
+/* Máy tính bảng và điện thoại: nút menu, logo, nút tìm */
+@media (max-width: 1024px) {
+  .nav {
+    margin: 0 8px;
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  .links {
     display: none;
-    flex-direction: column;
+  }
+
+  .mobileOnly {
+    display: flex;
+  }
+
+  .logo img {
+    height: 34px;
+  }
+
+  /* Ô tìm kiếm hiện thành một hàng ngay dưới thanh menu khi bấm nút tìm */
+  .searchWrap {
+    display: none;
     position: absolute;
+    top: 4rem;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 8px 12px 12px;
+    background-color: rgb(30, 41, 59);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .searchOpen {
+    display: block;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
     height: 100vh;
-    top:4rem;
-    left: 0px; 
-    width: 30%;
-    background-color: rgba(30, 41, 59, 0.856);
-    padding-left: 0;
-    padding-right: 0;
-    align-items: flex-start;
-    margin: 0;
-    border-right: 1px solid #ffffff3d;
-    z-index: 1000;
-    
-   
+    height: 100dvh;
+    background-color: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
   }
- 
-  .nav{
-    padding-left: 10px;
-    
-    
+
+  .backdropShow {
+    opacity: 1;
+    pointer-events: auto;
   }
-  .movie-type.show {
+
+  .drawer {
     display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    height: 100vh;
+    height: 100dvh;
+    width: min(85vw, 340px);
+    background-color: rgb(30, 41, 59);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    z-index: 1001;
   }
-  .menu-toggle {
+
+  .drawerOpen {
+    transform: translateX(0);
+  }
+
+  .drawerHead {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4rem;
+    padding: 0 8px 0 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
   }
-  .movie-type a{
-    border: none;
-    margin-bottom: 5px;
+
+  .drawerBody {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+  }
+
+  .drawerLink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0 12px;
+    border-radius: 8px;
     font-size: 16px;
-    margin-top: 5px;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    list-style: none;
   }
-  .movie-type svg{
+
+  .drawerLink::-webkit-details-marker {
     display: none;
   }
-  
-}
 
-
-@media(max-width:768px){
-  .movie-type{
-    width: 70%;
+  .drawerLink:active,
+  .drawerLink:hover {
+    background-color: rgba(255, 255, 255, 0.06);
   }
-  
+
+  .group[open] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .chips {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    padding: 4px 8px 12px;
+  }
+
+  .chips a {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.85);
+  }
 }
