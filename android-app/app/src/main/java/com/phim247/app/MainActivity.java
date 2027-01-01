@@ -105,7 +105,7 @@ public class MainActivity extends Activity {
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
                 webView.setVisibility(View.GONE);
                 setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
-                setImmersive(true);
+                setSystemBarsHidden(true);
             }
 
             @Override
@@ -139,7 +139,7 @@ public class MainActivity extends Activity {
         return true;
     }
 
-    private void setImmersive(boolean on) {
+    private void setSystemBarsHidden(boolean on) {
         if (android.os.Build.VERSION.SDK_INT >= 30) {
             WindowInsetsController c = getWindow().getInsetsController();
             if (c == null) return;
@@ -163,7 +163,7 @@ public class MainActivity extends Activity {
         customView = null;
         webView.setVisibility(View.VISIBLE);
         setRequestedOrientation(originalOrientation);
-        setImmersive(false);
+        setSystemBarsHidden(false);
         if (customViewCallback != null) {
             customViewCallback.onCustomViewHidden();
             customViewCallback = null;
