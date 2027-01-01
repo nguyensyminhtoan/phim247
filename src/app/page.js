@@ -2,7 +2,7 @@
 import ListFilm from '../components/movie-type/list-film';
 import styles from './page.module.css';
 import Banner from '@/components/banner/banner';
-import Image from 'next/image';
+import Sponsors from '@/components/sponsors/sponsors';
 import NewMoviesCard from '../components/movie-card/new-movies-card';
 import Link from 'next/link';
 
@@ -53,20 +53,7 @@ export default async function Home()
     <meta name="keywords" content="xem phim, phim online, phim mới, phim bom tấn,phim 247,phim chiếu rạp,xem phim full HD" />
     <main className={styles.main}>
       <Banner movies={featureMovies} />
-      <div className={styles.imageCenter}>
-        <a
-          href="https://uk.rarevinyl.com?sca_ref=7353405.ZVMEeB0PFr&utm_source=aff-7353405&utm_medium=aff-affiliate&utm_campaign=uppromote-standard-affiliate-commission-10&utm_content=Richard-S.-Callahan"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            src="/Untitled.png"
-            width={300}
-            height={120}
-            alt="Picture of the author"
-          />
-        </a>
-      </div>
+      <Sponsors />
       <section>
         <Link href="/phim-moi-cap-nhat">
           <h2>Phim Mới Cập Nhật</h2>
