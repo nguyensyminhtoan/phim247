@@ -12,3 +12,9 @@ out/
 .DS_Store
 npm-debug.log*
 .vercel
+
+# Android app build output
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties

@@ -1,0 +1,28 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.phim247.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.phim247.app'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+        // Địa chỉ web mở trong app
+        buildConfigField 'String', 'SITE_URL', '"https://phim247.vercel.app"'
+        buildConfigField 'String', 'SITE_HOST', '"phim247.vercel.app"'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
