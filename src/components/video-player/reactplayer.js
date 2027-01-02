@@ -11,6 +11,8 @@ import {
 // react-player chỉ chạy trên trình duyệt, tắt render phía server để tránh lỗi hydration
 const ReactPlayer = dynamic(() => import('react-player'), { ssr: false });
 
+// react-player mặc định tải hls.js 1.1.4 (rất cũ), chỉ định bản mới hơn
+const HLS_VERSION = '1.7.5';
 const SEEK_STEP = 10; // giây
 const HIDE_AFTER = 3000; // ẩn thanh điều khiển sau 3 giây không đụng chuột
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
@@ -294,7 +296,7 @@ const VideoPlayer = ({ movieUrl, shortcuts = false, nextHref = null }) =>
         }}
         onEnded={() => setPlaying(false)}
         onError={handleError}
-        config={{ file: { attributes: { preload: 'metadata' } } }}
+        config={{ file: { hlsVersion: HLS_VERSION, attributes: { preload: 'metadata' } } }}
       />
 
       {/* Bấm vào hình để phát hoặc dừng, bấm đúp để toàn màn hình */}
